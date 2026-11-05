@@ -130,7 +130,24 @@ extractor and upstream extensions, then rebuild the package and checks without
 repeating the pin update. Review `git diff` before committing; successful updating
 alone does not test every extra.
 
-### Release audit (2026-10-29)
+### Integration candidate (2026-11-05)
+
+The existing full updater selects Graphify **0.9.97 → 0.9.103**, Scala parser
+**0.26.3 → 0.26.4**, and nixpkgs
+`13e53762c5afaf384d4614e94527a9ccfafe41d0`. All 16 remaining owned pins, including
+datasketch 2.0.0 and the Graphify-local Pillow 13.0.0 scope, are checked unchanged;
+upstream constraints and the generated-source Swift policy remain intact.
+The Nix extractor/patch, default extras, wrapper and Cargo.lock are unchanged.
+Both packages and native extraction/contracts/selector/navigation checks pass.
+
+Private filesystem/network smoke imports 18 grammars, checks the Pi skill/eight
+references, extracts synthetic Nix, renders synthetic SVG/PNG and exercises actual
+CLI/MCP initialize/list/stats/node/empty-query in cwd and explicit-path modes with
+zero stderr. All supported systems evaluate only; there is no non-native build,
+model/semantic extraction, real corpus, service or activation claim. This stays
+on `chore/update-ai-tooling-2026-11-05` for consumer integration and operator testing.
+
+### Historical release audit (2026-10-29)
 
 The supported full updater advances Graphify **0.9.92 → 0.9.97** and the sole
 flake input, nixpkgs, to `e62746b0b472753ef019baceab6f1e2e52014980`.
@@ -274,7 +291,7 @@ nix flake check --all-systems --no-build
 nix flake show --all-systems
 ```
 
-The x86_64-linux checks cover `graphify 0.9.97`, default extras, an empty extras
+The x86_64-linux checks cover `graphify 0.9.103`, default extras, an empty extras
 override, and offline Chinese segmentation/native Leiden clustering. The native
 Leiden dependency also runs its six upstream Python tests. `package-contracts`
 validates installed requirement bounds, Pi skill/reference resources, PDF
