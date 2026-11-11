@@ -57,7 +57,7 @@ requirements are removed, not their missing functionality implemented.
 
 ```nix
 inputs.graphify-nix = {
-  url = "git+ssh://git@gitlab.dobryops.com/nix/graphify-nix.git";
+  url = "github:bovf/graphify-nix";
   inputs.nixpkgs.follows = "nixpkgs";
 };
 
@@ -144,8 +144,10 @@ Private filesystem/network smoke imports 18 grammars, checks the Pi skill/eight
 references, extracts synthetic Nix, renders synthetic SVG/PNG and exercises actual
 CLI/MCP initialize/list/stats/node/empty-query in cwd and explicit-path modes with
 zero stderr. All supported systems evaluate only; there is no non-native build,
-model/semantic extraction, real corpus, service or activation claim. This stays
-on `chore/update-ai-tooling-2026-11-05` for consumer integration and operator testing.
+model/semantic extraction, real corpus, service or activation claim. The tested
+`chore/update-ai-tooling-2026-11-05` snapshot is now promoted to canonical `main`
+with operator approval; normal main-push CI synchronizes the source-only
+GitHub/Codeberg mirrors. Public consumers use `github:bovf/graphify-nix`.
 
 ### Historical release audit (2026-10-29)
 
