@@ -130,7 +130,15 @@ extractor and upstream extensions, then rebuild the package and checks without
 repeating the pin update. Review `git diff` before committing; successful updating
 alone does not test every extra.
 
-### Private integration candidate (2026-11-18)
+### Private integration candidate (2026-11-25)
+
+The complete updater selects Graphify **0.9.120** and nixpkgs
+`619c39f6eac5d1ed6b8f073a9414baf7034b2356`. The other 17 audited pins stay at
+their reviewed versions. The Nix extractor, default extras, wrapper and read-only
+navigation policy are unchanged. Native checks and three-platform evaluation
+pass. Publish only `chore/update-ai-craft-2026-11-25` to private GitLab.
+
+### Historical integration candidate (2026-11-18)
 
 The complete updater selects Graphify **0.9.112**, Scala parser **0.26.13** and
 nixpkgs `e21fec321d73511849707a7585e4ea155ee4bf40`. All sixteen remaining owned
@@ -304,7 +312,7 @@ nix flake check --all-systems --no-build
 nix flake show --all-systems
 ```
 
-The x86_64-linux checks cover `graphify 0.9.112`, default extras, an empty extras
+The x86_64-linux checks cover `graphify 0.9.120`, default extras, an empty extras
 override, and offline Chinese segmentation/native Leiden clustering. The native
 Leiden dependency also runs its six upstream Python tests. `package-contracts`
 validates installed requirement bounds, Pi skill/reference resources, PDF
