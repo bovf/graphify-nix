@@ -130,13 +130,23 @@ extractor and upstream extensions, then rebuild the package and checks without
 repeating the pin update. Review `git diff` before committing; successful updating
 alone does not test every extra.
 
-### Private integration candidate (2026-11-25)
+### Private integration candidate (2026-11-29)
+
+Graphify **0.9.123**, Scala parser **0.26.14** and owned nixpkgs
+`9de57ddbd4f8f6001f08020a2db0187e2e499888` are selected. Other owned pins keep
+their reviewed versions. The Nix detection patch adds `.nix` to the upstream
+extension set without replacing its contents; native extraction and method
+contracts remain covered. The upstream MCP inventory adds read-only
+`import_cycles`; no extra operation is authorized. Publish only the private
+`chore/update-pi-tooling-2026-11-29` candidate.
+
+### Accepted integration snapshot (2026-11-25)
 
 The complete updater selects Graphify **0.9.120** and nixpkgs
 `619c39f6eac5d1ed6b8f073a9414baf7034b2356`. The other 17 audited pins stay at
 their reviewed versions. The Nix extractor, default extras, wrapper and read-only
 navigation policy are unchanged. Native checks and three-platform evaluation
-pass. Publish only `chore/update-ai-craft-2026-11-25` to private GitLab.
+passed for that snapshot, which was later promoted after operator acceptance.
 
 ### Historical integration candidate (2026-11-18)
 
@@ -312,7 +322,7 @@ nix flake check --all-systems --no-build
 nix flake show --all-systems
 ```
 
-The x86_64-linux checks cover `graphify 0.9.120`, default extras, an empty extras
+The x86_64-linux checks cover `graphify 0.9.123`, default extras, an empty extras
 override, and offline Chinese segmentation/native Leiden clustering. The native
 Leiden dependency also runs its six upstream Python tests. `package-contracts`
 validates installed requirement bounds, Pi skill/reference resources, PDF

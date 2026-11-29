@@ -156,8 +156,8 @@ final: prev: let
   };
   tree-sitter-scala = mkTSParser {
     pname = "tree-sitter-scala";
-    version = "0.26.13";
-    hash = "sha256-UyoJGdSrWZw9MnA/y9VylGSVEoWtBEnSB0ZDFh+BKzU=";
+    version = "0.26.14";
+    hash = "sha256-lMJL1aDB/uHceDewbjDFnzxVaH3MTVw14xb8qkWu3Ls=";
   };
   tree-sitter-php =
     (mkTSParser {
@@ -311,12 +311,12 @@ final: prev: let
 
     base = py.buildPythonApplication rec {
       pname = "graphifyy";
-      version = "0.9.120";
+      version = "0.9.123";
       pyproject = true;
 
       src = prev.fetchPypi {
         inherit pname version;
-        hash = "sha256-wJ6MCk0qHOYIgnn/cRkvd8l35L2iM4wvgaqKlTnRGUw=";
+        hash = "sha256-6YqqDqYCpQJgce9dcndsX6cC66cYTtb3S8rENkuXd5k=";
       };
 
       # Local fork: extract_nix and .nix CODE_EXTENSIONS/dispatch.
