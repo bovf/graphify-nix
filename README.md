@@ -130,7 +130,18 @@ extractor and upstream extensions, then rebuild the package and checks without
 repeating the pin update. Review `git diff` before committing; successful updating
 alone does not test every extra.
 
-### Private integration candidate (2026-11-29)
+### Local integration candidate (2026-12-09)
+
+Graphify **0.9.129** uses owner nixpkgs
+`81aaf405385a4a2b475fa9983647adf5e057f87b`. The 17 other owned pins,
+including datasketch 2.0.0, Scala 0.26.14 and the SVG-local Pillow 13.0.0,
+kept their versions. The local Nix patch was rebased onto the new upstream
+extension set (including the new `.tpl` document suffix) and dispatch table;
+it still adds only Nix detection/extraction. All four x86_64-linux checks pass,
+including package contracts and navigation. The other systems were evaluated,
+not run. The 13 MCP tool names, packaged extras and wrapper entry points are unchanged.
+
+### Historical integration candidate (2026-11-29)
 
 Graphify **0.9.123**, Scala parser **0.26.14** and owned nixpkgs
 `9de57ddbd4f8f6001f08020a2db0187e2e499888` are selected. Other owned pins keep
@@ -322,7 +333,7 @@ nix flake check --all-systems --no-build
 nix flake show --all-systems
 ```
 
-The x86_64-linux checks cover `graphify 0.9.123`, default extras, an empty extras
+The x86_64-linux checks cover `graphify 0.9.129`, default extras, an empty extras
 override, and offline Chinese segmentation/native Leiden clustering. The native
 Leiden dependency also runs its six upstream Python tests. `package-contracts`
 validates installed requirement bounds, Pi skill/reference resources, PDF

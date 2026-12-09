@@ -2,12 +2,12 @@
 +++ b/graphify/detect.py
 @@ -49,3 +49,4 @@
 +CODE_EXTENSIONS.add('.nix')
- DOC_EXTENSIONS = {'.md', '.mdx', '.qmd', '.skill', '.txt', '.rst', '.html', '.j2', '.jinja', '.jinja2'}
+ DOC_EXTENSIONS = {'.md', '.mdx', '.qmd', '.skill', '.txt', '.rst', '.html', '.j2', '.jinja', '.jinja2', '.tpl'}
  PAPER_EXTENSIONS = {'.pdf'}
  IMAGE_EXTENSIONS = {'.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg'}
 --- a/graphify/extract.py
 +++ b/graphify/extract.py
-@@ -8886,6 +8886,142 @@
+@@ -12416,6 +12416,142 @@
  # block defined in the corpus (count.index, each.key, self.*, path.module, ...).
  
  
@@ -150,7 +150,7 @@
  _DISPATCH: dict[str, Any] = {
      ".py": extract_python,
      ".js": extract_js,
-@@ -8981,6 +9117,7 @@
+@@ -12513,6 +12649,7 @@
      ".sh": extract_bash,
      ".bash": extract_bash,
      ".json": extract_json,
