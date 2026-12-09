@@ -31,7 +31,7 @@ packages.${system}.datasketch
 checks.${system}.nix-extraction
 checks.${system}.package-contracts
 checks.${system}.updater-release-selection
-checks.${system}.badwater-senior-swarm-navigation
+checks.${system}.read-only-navigation
 ```
 
 Supported systems: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`.
@@ -72,17 +72,15 @@ badwater.ai.graphify.enable = true;
 badwater.ai.graphify.package = pkgs.graphify;
 ```
 
-## Senior swarm navigation
+## Read-only navigation
 
-`badwater-senior-swarm` (packaged by pi-nix, enabled by badwater-ai) reuses this package;
-Graphify does not gain another orchestrator, agent registry or MCP owner. A
-review may query an existing map for source locations, but must compare its
+This standalone check does not require an orchestrator. A reviewer may query an existing map for source locations, but must compare its
 `built_at_commit` and dirty-tree state with current source and read that source.
 A stale map is navigation, not verified current architecture. Missing maps fall
 back to source/LSP inspection; review never silently invokes semantic extraction,
 asks for provider keys or installs another Graphify.
 
-`nix build .#checks.x86_64-linux.badwater-senior-swarm-navigation --no-link` runs a synthetic
+`nix build .#checks.x86_64-linux.read-only-navigation --no-link` runs a synthetic
 source-located query, checks graph bytes/freshness metadata remain unchanged, and
 confirms a missing map is not rebuilt or presented as evidence. It uses no model,
 credentials or production corpus. `save-result`, `reflect`, extraction and update

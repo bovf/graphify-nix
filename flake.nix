@@ -53,7 +53,7 @@
           touch $out
         '';
 
-      badwater-senior-swarm-navigation = pkgs.runCommand "badwater-senior-swarm-navigation-check" {nativeBuildInputs = [pkgs.graphify];} ''
+      read-only-navigation = pkgs.runCommand "graphify-read-only-navigation-check" {nativeBuildInputs = [pkgs.graphify];} ''
         export HOME="$TMPDIR/home"
         mkdir -p "$HOME" graphify-out missing
         graphify-python - <<'PY'
