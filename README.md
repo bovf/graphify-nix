@@ -1,6 +1,6 @@
 # graphify-nix
 
-Nix packaging for [graphifyy](https://github.com/Graphify-Labs/graphify) (0.9.129) with a local tree-sitter extractor for `.nix` files.
+Nix packaging for [graphifyy](https://github.com/Graphify-Labs/graphify) (0.9.132) with a local tree-sitter extractor for `.nix` files.
 
 This flake contains package and check definitions only. Home Manager options live in `badwater-ai`, and per-host selections live in `pl-badwater`.
 

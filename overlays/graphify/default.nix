@@ -1,6 +1,7 @@
 {...}:
 # graphify (github:safishamsi/graphify) — not in nixpkgs, packaged here.
-final: prev: let
+final:
+prev: let
   # Graphify's svg extra needs Pillow 13 on Python >= 3.11. Keep the
   # override local to this dependency scope (including matplotlib), not the
   # consumer's Python packages. Retire when nixpkgs supplies Pillow >= 13.
@@ -19,12 +20,12 @@ final: prev: let
 
   datasketch = py.buildPythonPackage rec {
     pname = "datasketch";
-    version = "2.0.0";
+    version = "2.1.0";
     pyproject = true;
 
     src = prev.fetchPypi {
       inherit pname version;
-      hash = "sha256-4FcOFw9+ZLjW+xzC5M42qfcDbFEAFn5QoHcK3cUFWMI=";
+      hash = "sha256-y+yvTfHaAB6jTgWwAh4AteJYyI4P5M9/WHe4F3Q0Ve8=";
     };
 
     build-system = [py.hatchling py.hatch-vcs];
@@ -156,8 +157,8 @@ final: prev: let
   };
   tree-sitter-scala = mkTSParser {
     pname = "tree-sitter-scala";
-    version = "0.26.14";
-    hash = "sha256-lMJL1aDB/uHceDewbjDFnzxVaH3MTVw14xb8qkWu3Ls=";
+    version = "0.26.15";
+    hash = "sha256-7LrhFuJ7w9LeP59S2w2/Ky6oTEqfo9UWBqNOJySWgzg=";
   };
   tree-sitter-php =
     (mkTSParser {
@@ -311,12 +312,12 @@ final: prev: let
 
     base = py.buildPythonApplication rec {
       pname = "graphifyy";
-      version = "0.9.129";
+      version = "0.9.132";
       pyproject = true;
 
       src = prev.fetchPypi {
         inherit pname version;
-        hash = "sha256-T7N4kZfw0APwudXD9MaSHTAN4Rp47oDAqAh6uU3pDYQ=";
+        hash = "sha256-EwRXOke25GOHCYuxNssjQ216Q3vrV8CdmGK5fgRt1F8=";
       };
 
       # Local fork: extract_nix and .nix CODE_EXTENSIONS/dispatch.
