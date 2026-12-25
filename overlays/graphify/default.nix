@@ -312,12 +312,12 @@ prev: let
 
     base = py.buildPythonApplication rec {
       pname = "graphifyy";
-      version = "0.9.132";
+      version = "0.9.133";
       pyproject = true;
 
       src = prev.fetchPypi {
         inherit pname version;
-        hash = "sha256-EwRXOke25GOHCYuxNssjQ216Q3vrV8CdmGK5fgRt1F8=";
+        hash = "sha256-ttfDCRvPKlkauOZvWJcqF8U42wFxrzpiEkqxzV++n90=";
       };
 
       # Local fork: extract_nix and .nix CODE_EXTENSIONS/dispatch.
